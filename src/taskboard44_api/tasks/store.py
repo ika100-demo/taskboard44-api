@@ -6,6 +6,8 @@ import threading
 import uuid
 from typing import Protocol
 
+from fastapi import Request
+
 from .models import Task
 
 
@@ -40,8 +42,6 @@ class TaskStore:
         return True
 
 
-_store = TaskStore()
-
-
-def get_task_store() -> TaskStore:
-    return _store
+def get_task_store(request: Request) -> TaskRepository:
+    store: TaskRepository = request.app.state.task_store
+    return store

@@ -6,18 +6,40 @@ import os
 import socket
 import threading
 from collections.abc import Callable, Iterator
+from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
 import pytest
 from fastapi.testclient import TestClient
 
-from taskboard44_api.main import app
+from taskboard44_api.main import create_app
+from taskboard44_api.tasks import TaskStore
 
 
 @pytest.fixture()
 def client() -> TestClient:
-    """A TestClient for the FastAPI application."""
-    return TestClient(app)
+    """A TestClient for the application on the in-memory test double."""
+    return TestClient(create_app(TaskStore()))
+
+
+@pytest.fixture()
+def contract_send() -> Callable[[str, dict[str, Any]], tuple[int, Any]]:
+    """Contract check in process on the in-memory test double (no database needed)."""
+    contract_client = TestClient(create_app(TaskStore()))
+
+    def send(endpoint: str, body: dict[str, Any]) -> tuple[int, Any]:
+        method, path = endpoint.split(" ", 1)
+        if "{" in path:
+            raise AssertionError(
+                f"{endpoint} has a path parameter: override contract_send in tests/conftest.py"
+            )
+        response = contract_client.request(method, path, json=body)
+        try:
+            return response.status_code, response.json()
+        except ValueError:
+            return response.status_code, response.text
+
+    return send
 
 
 @pytest.fixture(scope="session")
@@ -163,7 +185,6 @@ def make_client() -> Iterator[Callable[[str], TestClient]]:
     stores: list[object] = []
 
     def _make(url: str) -> TestClient:
-        from taskboard44_api.main import create_app
         from taskboard44_api.tasks import PostgresTaskStore
 
         store = PostgresTaskStore(url)

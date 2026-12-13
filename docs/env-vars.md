@@ -9,6 +9,16 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `8080` | HTTP port the service listens on. |
 | `LOG_LEVEL` | `INFO` | Logging level. One of `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 
+## Database
+
+Tasks are stored in Postgres; the service creates its `tasks` table itself. The system's postgres resource injects the connection settings.
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATABASE_URL` | _(unset)_ | Preferred. Connection string, e.g. `postgresql://host/<db>`. |
+| `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | _(unset)_ | Standard libpq variables, used when `DATABASE_URL` is unset or empty. |
+| `TEST_DATABASE_URL` | _(unset)_ | Tests only: a Postgres to run the tests against instead of starting a Docker container. |
+
 ## Observability
 
 | Variable | Default | Description |

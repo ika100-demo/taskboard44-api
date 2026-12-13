@@ -24,6 +24,7 @@ tasks:
     covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.4, AC-002.5, AC-002.6, AC-002.7]
     parallel_safe: true
     depends_on: [t2]
+    done: true
 human_steps:
   - In ika100-demo/taskboard44-gitops system.yaml, check that the taskboard44-api readiness probe on /ready has timeoutSeconds of at least 4 (the database check may take up to 3 s; the Kubernetes default of 1 s would mark pods unready during slow but healthy connects)
   - The spec-001 human step "run exactly one replica" no longer applies; the system plan sets replicas 2 in dev
