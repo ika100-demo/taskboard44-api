@@ -105,6 +105,9 @@ class PgProxy:
                 client_sock, _ = listener.accept()
             except OSError:
                 return
+            if listener is not self._listener:
+                client_sock.close()
+                return
             try:
                 upstream = socket.create_connection(self._target, timeout=5)
             except OSError:
@@ -133,8 +136,12 @@ class PgProxy:
     def cut(self) -> None:
         """Close open sockets and refuse new connections."""
         if self._listener is not None:
-            self._listener.close()
-            self._listener = None
+            listener, self._listener = self._listener, None
+            try:
+                listener.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            listener.close()
         with self._lock:
             conns, self._conns = self._conns, []
         for s in conns:
