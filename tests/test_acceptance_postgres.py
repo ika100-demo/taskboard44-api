@@ -125,10 +125,13 @@ def test_cut_database_answers_503_and_creates_nothing(make_client, pg_url, pg_pr
     got = c.get("/tasks")
     assert got.status_code == 503
     assert got.json() == UNAVAILABLE
+    assert time.monotonic() - start < 5
+
+    start = time.monotonic()
     posted = c.post("/tasks", json={"title": "during"})
     assert posted.status_code == 503
     assert posted.json() == UNAVAILABLE
-    assert time.monotonic() - start < 10  # two requests, each within 5 s
+    assert time.monotonic() - start < 5
     assert c.get("/ready").status_code == 503
     assert c.get("/health").status_code == 200
 
