@@ -4,8 +4,23 @@ from __future__ import annotations
 
 import threading
 import uuid
+from typing import Protocol
+
+from fastapi import Request
 
 from .models import Task
+
+
+class StoreUnavailableError(Exception):
+    """The database could not be reached or timed out."""
+
+
+class TaskRepository(Protocol):
+    def add(self, title: str, due_date: str | None) -> Task: ...
+
+    def list_all(self) -> list[Task]: ...
+
+    def ping(self) -> bool: ...
 
 
 class TaskStore:
@@ -23,9 +38,10 @@ class TaskStore:
         with self._lock:
             return list(self._tasks)
 
+    def ping(self) -> bool:
+        return True
 
-_store = TaskStore()
 
-
-def get_task_store() -> TaskStore:
-    return _store
+def get_task_store(request: Request) -> TaskRepository:
+    store: TaskRepository = request.app.state.task_store
+    return store
