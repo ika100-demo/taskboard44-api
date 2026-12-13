@@ -25,7 +25,7 @@ As a task board user, I want to list all tasks, so that I can see everything I h
 - **AC-001.3** Given the service is running, when a client sends `POST /tasks` whose `title` is missing, empty, only whitespace or longer than 200 characters, then the response is 422 naming the field `title`, and a following `GET /tasks` does not contain such a task.
 - **AC-001.4** Given the service is running, when a client sends `POST /tasks` with a `due_date` that is not a calendar date in the form `YYYY-MM-DD` (for example "31.01.2027" or "2027-02-30"), then the response is 422 naming the field `due_date`, and no task is created.
 - **AC-001.5** Given three tasks were created one after another, when a client sends `GET /tasks`, then the response is 200 with a JSON array of the three tasks in creation order, each with `id`, `title` and `due_date` exactly as returned at creation. (smoke)
-- **AC-001.6** Given no task has been created since the service started, when a client sends `GET /tasks`, then the response is 200 with an empty JSON array `[]`.
+- ~~**AC-001.6**~~ superseded by AC-002.3 on 2026-12-13: Given no task has been created since the service started, when a client sends `GET /tasks`, then the response is 200 with an empty JSON array `[]`.
 - **AC-001.7** Given two tasks are created with the same title, when a client lists the tasks, then both appear, each with a different `id`.
 
 ## Non-goals
@@ -63,3 +63,4 @@ None.
 - 2026-12-13 approved
 - 2026-12-13 building
 - 2026-12-13 done
+- 2026-12-13 AC-001.6 superseded by AC-002.3
