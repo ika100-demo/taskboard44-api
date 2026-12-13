@@ -1,7 +1,7 @@
 ---
 spec_id: 002-store-tasks-in-postgres
 title: Store tasks in Postgres
-status: building
+status: done
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard44-gitops:001-persistent-tasks-in-postgres-with-web-ui
@@ -158,3 +158,4 @@ Creation order needs a server-side ordering column (e.g. a creation sequence), n
 - 2026-12-13 created from the system plan, with its criteria (spec 147)
 - 2026-12-13 approved
 - 2026-12-13 building
+- 2026-12-13 done
