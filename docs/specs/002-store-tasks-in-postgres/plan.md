@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add PostgresTaskStore, TaskRepository protocol and Postgres test fixtures
     files: [src/taskboard44_api/tasks/store.py, src/taskboard44_api/tasks/pg_store.py, src/taskboard44_api/tasks/__init__.py, tests/conftest.py, tests/test_pg_store.py]
