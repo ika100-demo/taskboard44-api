@@ -27,3 +27,14 @@ No durable storage, single-task read/update/delete, filtering/sorting/paging, au
 ## Contract
 
 Matches `design.md`: `POST /tasks` 201 with `id`/`title`/`due_date`, native FastAPI 422 with field in `loc[-1]`, strict trimmed title 1..200, `due_date` regex plus `fromisoformat` returned unchanged, `GET /tasks` in creation order, `TaskStore` with lock and `get_task_store` dependency, `task_created` logged with `task_id` only. ✔
+
+## Mutation check (report only)
+
+9 of 14 mutants of the changed code were caught by the acceptance tests (64 %; spec 152, report only).
+
+Survived (a test that names the criterion would fail if it checked this):
+- `src/taskboard44_api/tasks/models.py:25 return value → None`
+- `src/taskboard44_api/tasks/models.py:17 1 → 2`
+- `src/taskboard44_api/tasks/models.py:17 200 → 201`
+- `src/taskboard44_api/tasks/models.py:17 True → False`
+- `src/taskboard44_api/tasks/store.py:31 return value → None`
