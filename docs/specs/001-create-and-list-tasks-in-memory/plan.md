@@ -10,6 +10,7 @@ tasks:
     covers: [AC-001.1, AC-001.2, AC-001.3, AC-001.4, AC-001.5, AC-001.6, AC-001.7]
     parallel_safe: true
     depends_on: []
+    done: true
 human_steps:
   - Check that the taskboard44-api entry in ika100-demo/taskboard44-gitops system.yaml runs exactly one replica (replicas 1, no autoscaling) while tasks are stored in memory (spec note, design.md Decisions)
 ---
